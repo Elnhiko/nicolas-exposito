@@ -1,0 +1,6 @@
+# Outils locaux (skills Claude, config d aperçu)
+.claude/
+
+# Système
+.DS_Store
+Thumbs.db
