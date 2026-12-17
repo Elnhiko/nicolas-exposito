@@ -3,7 +3,7 @@
 Portfolio personnel d'administrateur systèmes & réseaux, passionné de cybersécurité.
 Site statique, sans framework : HTML, CSS et JavaScript.
 
-🌐 [nicolas-exposito.com](https://nicolas-exposito.com)
+🌐 [nicolas-exposito.fr](https://nicolas-exposito.fr)
 
 ## Structure
 
@@ -24,4 +24,4 @@ npx serve .
 
 ## Déploiement
 
-Hébergé sur GitHub Pages depuis la branche `main`, avec le domaine `nicolas-exposito.com`.
+Hébergé sur GitHub Pages depuis la branche `main`, avec le domaine `nicolas-exposito.fr`.
