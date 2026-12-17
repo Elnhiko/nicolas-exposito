@@ -241,6 +241,9 @@ strong { font-weight: 500; color: var(--c-accent-soft); }
    --------------------------------------------------------- */
 .section { position: relative; padding: var(--s-10) 0; }
 .section--tight { padding-top: 0; }
+/* Ancres : on saute le padding haut pour arriver sur l'intitulé de section */
+.section, .contact { scroll-margin-top: calc(var(--s-6) - var(--s-10)); }
+.section--tight { scroll-margin-top: var(--s-6); }
 .section--light { background: var(--c-mint-bg); color: var(--c-ink); }
 .section--light strong { color: var(--c-ink); }
 
@@ -344,9 +347,12 @@ strong { font-weight: 500; color: var(--c-accent-soft); }
 /* ---------------------------------------------------------
    Experience — sticky stacked cards
    --------------------------------------------------------- */
-.stack { display: grid; gap: var(--s-5); max-width: 980px; margin: 0 auto; }
+/* Cartes de même hauteur et en-têtes de hauteur fixe : chaque carte se cale
+   exactement une hauteur d'en-tête sous la précédente, avec un pas régulier. */
+.stack { --stack-step: 84px; display: grid; grid-auto-rows: 1fr; gap: var(--s-5); max-width: 980px; margin: 0 auto; }
 .stack__card {
-  position: sticky; top: calc(var(--tabbar-h) + 24px + var(--i) * 72px);
+  position: sticky; top: calc(var(--tabbar-h) + 24px + var(--i) * var(--stack-step));
+  display: flex; flex-direction: column;
   border: 1px solid var(--c-line-strong); border-radius: 14px; overflow: hidden;
   background:
     radial-gradient(120% 140% at 85% -20%, rgba(255, 45, 68, .16), transparent 45%),
@@ -354,12 +360,13 @@ strong { font-weight: 500; color: var(--c-accent-soft); }
     var(--c-surface);
   box-shadow: 0 -20px 60px -30px rgba(0,0,0,.8);
 }
-.stack__head { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-5) var(--s-6); min-height: 72px; border-bottom: 1px solid var(--c-line); flex-wrap: wrap; }
-.stack__icon { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--c-accent); border-radius: 6px; }
+.stack__head { display: flex; align-items: center; gap: var(--s-4); height: var(--stack-step); flex-shrink: 0; padding: 0 var(--s-6); border-bottom: 1px solid var(--c-line); }
+@media (max-width: 559px) { .stack { --stack-step: 64px; } .stack__head { padding: 0 var(--s-5); gap: var(--s-3); } .stack__date { font-size: 11px; letter-spacing: .04em; } }
+.stack__icon { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--c-accent); border-radius: 6px; }
 .stack__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--c-accent); stroke-width: 1.6; }
-.stack__title { font-weight: 400; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; }
-.stack__date { margin-left: auto; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-muted); }
-.stack__body { display: grid; gap: var(--s-6); padding: var(--s-6); align-items: end; }
+.stack__title { font-weight: 400; font-size: clamp(20px, 2.6vw, 32px); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.stack__date { margin-left: auto; text-align: right; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--c-text-muted); }
+.stack__body { flex: 1; display: grid; align-content: start; gap: var(--s-6); padding: var(--s-6); align-items: end; }
 @media (min-width: 860px) { .stack__body { grid-template-columns: 1.6fr 1fr; padding: var(--s-7) var(--s-6) var(--s-6); } }
 .stack__role { font-size: 13px; color: var(--c-accent); margin-bottom: var(--s-3); }
 .stack__desc { color: var(--c-text-muted); font-size: 17px; max-width: 60ch; }
